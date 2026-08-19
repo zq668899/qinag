@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QQQ vs CGDV · 趋势差异复现</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Total Return 复现 / 回归</p>
+          <h1>QQQ <span class="vs">vs</span> CGDV</h1>
+          <p class="lede">
+            对照截图里的 3 年累计收益终点（2026-08-01），用同一套分红再投资序列把窗口滚到
+            <strong id="as-of-label">—</strong>，看两者趋势差有没有换手。
+          </p>
+        </div>
+        <dl class="source">
+          <div>
+            <dt>数据</dt>
+            <dd>Yahoo adj close</dd>
+          </div>
+          <div>
+            <dt>截图窗口</dt>
+            <dd>2023-08-01 → 2026-08-01</dd>
+          </div>
+        </dl>
+      </header>
+
+      <section class="verdict" id="verdict">
+        <p class="verdict-kicker">当前结论</p>
+        <p class="verdict-body" id="verdict-body">加载中…</p>
+      </section>
+
+      <section class="kpis" id="kpis"></section>
+
+      <section class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h2>Total Return (%)</h2>
+            <p class="range" id="range-label">—</p>
+          </div>
+          <div class="periods" id="periods" role="tablist" aria-label="时间区间"></div>
+        </div>
+        <div class="legend">
+          <span class="swatch qqq"></span> QQQ · Invesco QQQ Trust
+          <span class="swatch cgdv"></span> CGDV · Capital Group Dividend Value ETF
+        </div>
+        <div class="chart-wrap">
+          <canvas id="return-chart"></canvas>
+        </div>
+      </section>
+
+      <section class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h2>累计收益差 (QQQ − CGDV)</h2>
+            <p class="range">正值表示成长（QQQ）领先，负值表示价值分红（CGDV）领先</p>
+          </div>
+        </div>
+        <div class="chart-wrap spread">
+          <canvas id="spread-chart"></canvas>
+        </div>
+      </section>
+
+      <section class="notes">
+        <article>
+          <h3>截图里看到的</h3>
+          <p>
+            3Y 终点落在 2026 年 7 月底那根近乎垂直的回撤上。QQQ 从 6 月初约
+            <strong>+112%</strong> 的高点摔到 <strong>+82.54%</strong>（687.99），CGDV
+            回撤浅得多，以 <strong>+83.83%</strong>（49.54）把终点反超约 1.3 个百分点。
+          </p>
+        </article>
+        <article>
+          <h3>现在的趋势差</h3>
+          <p id="now-note">加载中…</p>
+        </article>
+        <article>
+          <h3>差异从哪来</h3>
+          <p id="why-note">加载中…</p>
+        </article>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
